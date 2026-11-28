@@ -1,79 +1,81 @@
-console.log("Hello, World!");
-
-//local storage set 
-localStorage.setItem("Name", "Kamal Perera");
-localStorage.setItem("Age", "25");
-localStorage.setItem("Country", "Sri Lanka");
+let CustomerList = JSON.parse(localStorage.getItem("customers")) || [];
 
 
-//local storage clear all data
-// localStorage.clear();
+function addCustomerOnAction() {
+    alert("Add Customer button clicked!");
 
+   let customer = {
+        id: document.getElementById("customerId").value,
+        name: document.getElementById("customerName").value,
+        address: document.getElementById("customerAddress").value,
+        age: document.getElementById("customerAge").value,
+       
+    };
+    CustomerList.push(customer);
+    localStorage.setItem("customers", JSON.stringify(CustomerList));
+}
 
-//accessing the data from local storage
-console.log(localStorage.getItem("Name"));
-console.log(localStorage.getItem("Age"));
-console.log(typeof localStorage.getItem("Country"));
+function SearchCustomerOnAction() {
+    alert("Search Customer button clicked!");
+    let searchId = document.getElementById("customerId").value;
 
-//local storage remove item
-//localStorage.removeItem("Name");
-
-//console.log(localStorage.getItem("Name")); // This will log null since the item has been removed
-
-
-
-
-//setting an object in local storage
-let customer = {
-    name: "Kamal Perera",
-    age: 25,
-    country: "Sri Lanka"
-};
-
-localStorage.setItem("customer", customer);       // This will store the object as a string "[object Object]"
-console.log(localStorage.getItem("customer"));    // This will log "[object Object]"
-
-stringConversion = JSON.stringify(customer);      // Convert the object to a JSON string
-console.log(stringConversion);                    // This will log the JSON string representation of the object
-
-localStorage.setItem("customer", stringConversion); // Now the object is stored as a JSON string in local storage
-console.log(localStorage.getItem("customer"));    // This will log the JSON string representation of the object
-
-//one liner to store an object in local storage
-localStorage.setItem("customer", JSON.stringify(customer)); // This will store the object as a JSON string in local storage
-
-
-
-
-//(Q)------------------------------------------------------
-
-//local storage clear all data
- localStorage.clear();
-
-
-
-let cutomerList = [ 
-    {
-        name: "Nimmal Perera",
-        age: 25,
-        country: "Sri Lanka"
-    },
-    {   name: "Kamal Perera",
-        age: 29,
-        country: "India"
-    },
-    {
-        name: "Amal Perera",
-        age: 30,
-        country: "Pakistan"
+    let customer = CustomerList.find(customer => customer.id === searchId);
+    if (customer) {
+        document.getElementById("customerName").value = customer.name;
+        document.getElementById("customerAddress").value = customer.address;
+        document.getElementById("customerAge").value = customer.age;
+    } else {
+        alert("Customer not found!");
     }
-];
-localStorage.setItem("customerList", JSON.stringify(cutomerList)); // Store the array of objects as a JSON string in local storage      
-console.log(localStorage.getItem("customerList")); // This will log the JSON string representation of the array of objects
 
-//--------------------------------------------------------
+} 
 
+function UpdateCustomerOnAction() {
+    alert("Update Customer button clicked!");
+    let updateId = document.getElementById("customerId").value;
+    let customer = CustomerList.find(customer => customer.id === updateId);
+    if (customer) {
+        customer.name = document.getElementById("customerName").value;
+        customer.address = document.getElementById("customerAddress").value;
+        customer.age = document.getElementById("customerAge").value;
+        localStorage.setItem("customers", JSON.stringify(CustomerList));
+        alert("Customer updated successfully!");
+    } else {
+        alert("Customer not found!");
+    }
+}
 
+function DeleteCustomerOnAction() {
+    alert("Delete Customer button clicked!");
+    let deleteId = document.getElementById("customerId").value;
+    let index = CustomerList.findIndex(customer => customer.id === deleteId);
 
+    if (index !== -1) {
+        CustomerList.splice(index, 1);
+        localStorage.setItem("customers", JSON.stringify(CustomerList));
+        alert("Customer deleted successfully!");
+    } else {
+        alert("Customer not found!");
+    }
+}
 
-    
+function ClearCustomerOnAction() {
+    localStorage.clear();
+
+}
+
+function LoadCustomerOnAction() {
+    alert("Load Table");
+
+    let tableBody = "";
+    CustomerList.forEach(function (customer) {
+        tableBody += `
+        <tr>
+            <td>${customer.id}</td>
+            <td>${customer.name}</td>
+            <td>${customer.address}</td>
+            <td>${customer.age}</td>
+        </tr>`;
+    });
+    document.getElementById("customerTableBody").innerHTML = tableBody;
+}

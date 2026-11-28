@@ -1,14 +1,44 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello World</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Form</title>
 </head>
 <body>
 
-    <h1>Hello World!</h1>
-    <p>Welcome to HTML</p>
+    <center><h1>Customer Form</h1></center>
+
+    <input type="text" placeholder="Customer ID" id="customerId">
+    <input type="text" placeholder="Customer Name" id="customerName">
+    <input type="text" placeholder="Customer Age" id="customerAge">
+    <input type="text" placeholder="Customer Address" id="customerAddress">
+
+    <hr>
+
+    <input type="button" value="Add Customer" onclick="addCustomerOnAction()">
+    <input type="button" value="Search By ID" onclick="SearchCustomerOnAction()">
+    <input type="button" value="Delete By ID" onclick="DeleteCustomerOnAction()">
+    <input type="button" value="Update By ID" onclick="UpdateCustomerOnAction()">
+    <input type="button" value="Clear Storage" onclick="ClearCustomerOnAction()">
+    <input type="button" value="Load Table" onclick="LoadCustomerOnAction()">
+
+    <hr>
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Customer Address</th>
+                <th>Customer Age</th>
+            </tr>
+        </thead>
+
+        <tbody id="customerTableBody"></tbody>
+    </table>
 
     <script src="js/app.js"></script>
+
 </body>
 </html>
